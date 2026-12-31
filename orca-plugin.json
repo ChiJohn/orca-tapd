@@ -1,0 +1,58 @@
+{
+  "manifestVersion": 2,
+  "id": "tapd",
+  "name": "TAPD",
+  "version": "0.1.0",
+  "description": "在 Orca 右栏查看指派给你的 TAPD 需求、缺陷和任务，按项目和迭代分组，可看详情、改状态并派给 agent。",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "tapd",
+        "title": "TAPD",
+        "icon": "file-text",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "tapd-pending",
+        "text": "TAPD",
+        "icon": "file-text",
+        "tooltip": "TAPD 未完成"
+      }
+    ],
+    "settings": [
+      {
+        "key": "pollMinutes",
+        "title": "刷新间隔（分钟）",
+        "type": "integer",
+        "default": 15,
+        "minimum": 5,
+        "maximum": 60
+      },
+      {
+        "key": "dispatchAgent",
+        "title": "派单 agent",
+        "type": "string",
+        "default": "claude"
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "storage:own" },
+    { "kind": "secrets:own" },
+    { "kind": "settings:own" },
+    { "kind": "workspace:read" },
+    { "kind": "agent:launch" },
+    { "kind": "notifications:show" }
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/ChiJohn/orca-tapd"
+}
